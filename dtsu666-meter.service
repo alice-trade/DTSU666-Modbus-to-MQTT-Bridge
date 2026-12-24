@@ -1,0 +1,33 @@
+[Unit]
+Description=Modbus DTSU666 to MQTT Meter Bridge
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/tmp
+
+Environment="MQTT_HOST=tcp://192.168.0.1:1883"
+Environment="MQTT_USER=homeassistant"
+Environment="MQTT_PASS=qwerty"
+
+Environment="DISCOVERY_TOPIC=homeassistant"
+Environment="BASE_TOPIC=meter"
+
+Environment="MODBUS_DSN=192.168.0.1:502"
+# For USB-RS485 adapter, uncomment below:
+# Environment="MODBUS_DSN=/dev/ttyUSB0:9600:8N1"
+Environment="MODBUS_SLAVE_ID=2"
+Environment="POLL_INTERVAL=5"
+
+ExecStart=/usr/local/bin/dtsu666-meter
+
+Restart=always
+RestartSec=5
+
+# Логи автоматически пойдут в journald (смотреть через journalctl -u meter -f)
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
