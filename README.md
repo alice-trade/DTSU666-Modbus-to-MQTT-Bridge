@@ -40,6 +40,7 @@
 ```bash
 sudo apt-get update
 sudo apt-get install -y build-essential pkg-config libmodbus-dev libpaho-mqtt-dev
+```
 
 ## Сборка
 
@@ -47,7 +48,7 @@ sudo apt-get install -y build-essential pkg-config libmodbus-dev libpaho-mqtt-de
 git clone https://github.com/alice-trade/DTSU666-Modbus-to-MQTT-Bridge.git
 cd DTSU666-Modbus-to-MQTT-Bridge
 make
-
+```
 
 ## Конфигурация (Переменные окружения)
 
@@ -72,4 +73,5 @@ sudo cp dtsu666-meter.service /etc/systemd/system
 sudo systemctl daemon-reload
 sudo systemctl enable dtsu666-meter.service
 sudo systemctl start dtsu666-meter.service
+```
 
